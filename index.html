@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şiddet Meşruiyeti Anketi</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .story {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .question {
+            font-weight: normal;
+            text-align: left;
+            width: 60%;
+        }
+        .options {
+            text-align: center;
+            width: 13%;
+        }
+        .option-label {
+            display: inline-block;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin: 5px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 10px auto;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .header-info {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .header-info input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 300px;
+        }
+        .instructions {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        .result-container {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #2ecc71;
+        }
+        .result-score {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .result-category {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .result-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .recommendations {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .recommendations h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .recommendations ul {
+            padding-left: 20px;
+        }
+        .recommendations li {
+            margin-bottom: 10px;
+        }
+        .progress-bar {
+            height: 20px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #3498db;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .button-group button {
+            margin: 0;
+        }
+        #pdfBtn {
+            background-color: #e74c3c;
+        }
+        #pdfBtn:hover {
+            background-color: #c0392b;
+        }
+        #resetBtn {
+            background-color: #95a5a6;
+        }
+        #resetBtn:hover {
+            background-color: #7f8c8d;
+        }
+        .resource-links {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff8e1;
+            border-radius: 4px;
+        }
+        .resource-links h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .resource-links a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .resource-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ŞİDDET MEŞRUİYETİ ANKETİ</h1>
+        
+        <div class="header-info">
+            <div>
+                <label for="name">Adı Soyadı:</label>
+                <input type="text" id="name" placeholder="Adınızı ve soyadınızı giriniz">
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p><strong>Yönerge:</strong> Sevgili anne babalar, size günlük hayatınızda karşılaşabileceğiniz bazı olaylar ile ilgili hikayeler okuyacağım. Birinci hikayeyi okuduğumda birinci anketi, ikinci hikayeyi okuduğumda ikinci anketi, üçüncü hikayeyi okuduğumda üçüncü anketi doldurmanızı istiyorum.</p>
+            <p><strong>Değerlendirme:</strong> Her davranış için "Haklı Bulmuyorum", "Kararsızım" veya "Haklı Buluyorum" seçeneklerinden size uygun olanı işaretleyiniz.</p>
+        </div>
+        
+        <!-- Hikaye 1 -->
+        <div class="story">
+            <h2>HİKAYE 1</h2>
+            <p>"Okuldan eve geldiğinde Merve odasına giderek ders çalışır. Küçük kardeşi odaya girip ortalığı dağıtıp, Merve'nin oyuncaklarını ve eşyalarını karıştırıp izinsiz alır. Merve bu duruma çok sinirlenir ve birkaç kez uyardıktan sonra kardeşine vurur ve itekleyerek odadan çıkarır. Ayşe'nin ağlaması üzerine anne ve babası odaya gelir."</p>
+            <p><strong>Açıklama:</strong> Birinci ankette bu hikayede geçen olaya karşı Merve'nin anne ve babasının yapabileceği bazı davranışlar verilmiştir. Sizden Merve'nin anne ve babasının Merve'ye karşı ankette verilen davranışları göstermesini ne derece haklı bulduğunuzu belirtmeniz beklenmektedir.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="question">1. ANKET</th>
+                    <th class="options">Haklı Bulmuyorum</th>
+                    <th class="options">Kararsızım</th>
+                    <th class="options">Haklı Buluyorum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="question">1. Anne ve babanın Merve'nin davranışı nedeniyle sevdiği bir şeyi yapmasını yasaklamasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_1" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_1" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_1" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">2. Anne ve babanın bu davranışı kuzenlerinin ya da komşu çocuklarının hiç yapmadığını, onların çok uyumlu olduğunu söylemesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_2" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_2" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_2" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">3. Anne ve babanın Merve'nin davranışı nedeniyle hakaret içerikli sözler söylemesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_3" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_3" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_3" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">4. Anne ve babanın Merve'nin davranışı nedeniyle ona lakap takmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_4" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_4" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_4" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">5. Anne ve babanın Merve'nin davranışı nedeniyle sorularına cevap vermeyip duymazdan gelmesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_5" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_5" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_5" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">6. Anne ve babanın Merve'nin davranışı nedeniyle yüksek sesle bağırmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_6" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_6" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_6" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">7. Anne ve babanın Merve'nin davranışı nedeniyle onu dövmesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_7" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_7" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1_7" value="2">
+                        </label>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Hikaye 2 -->
+        <div class="story">
+            <h2>HİKAYE 2</h2>
+            <p>"Öğretmen dersteyken içeri giren görevli, acil bir durum olduğunu, okul müdürünün kendisiyle görüşmek istediğini belirtir. Öğretmen öğrencileri sessiz olmaları için tembinler ve beş dakika içerisinde döneceğini söyler. Öğretmen gerçekten de beş dakika sonra döner ama sınıfın yarısı bahçede, bir öğrenci arkadaşları tarafından alay edildiği için ağlamakta, diğerleri de ayakta ve çok aşırı gürültü yapmaktadır."</p>
+            <p><strong>Açıklama:</strong> İkinci ankette bu hikayede geçen olaya karşı öğretmenin yapabileceği bazı davranışlar verilmiştir. Sizden hikayede bahsedilen öğretmenin aşağıda verilen davranışları göstermesini ne derece haklı bulduğunuzu belirtmeniz beklenmektedir.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="question">2. ANKET</th>
+                    <th class="options">Haklı Bulmuyorum</th>
+                    <th class="options">Kararsızım</th>
+                    <th class="options">Haklı Buluyorum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="question">1. Öğretmenin bu davranış nedeniyle öğrencileri teneffüse çıkarmamasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_1" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_1" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_1" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">2. Öğretmenin böyle yaptıkları için sınıfa kırgın olduğunu belirtip bir süre küsmesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_2" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_2" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_2" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">3. Öğretmenin bunu yapan öğrencilere çok istedikleri tiyatro etkinliğinden çıkarmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_3" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_3" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_3" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">4. Öğretmenin bunu yapan öğrencilere hakaret içeren sözcükler söylemesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_4" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_4" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_4" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">5. Öğretmenin olaylara karışan öğrencilere bağırmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_5" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_5" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_5" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">6. Öğretmenin olaylara karışan öğrencileri itip kakmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_6" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_6" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_6" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">7. Öğretmenin olaylara karışan öğrencilere tahta kalemi ya da başka bir şey fırlatmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_7" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_7" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_7" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">8. Öğretmenin öğretmenler odasında olaya karışan öğrencilerin isimlerini verip fikir almasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_8" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_8" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_8" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">9. Öğretmenin kızgın olduğu için bir süre olaya karışan öğrencilerin sorunlarını duymazdan gelmesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_9" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_9" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_9" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">10. Öğretmenin olaylara karışan öğrencilere vurmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_10" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_10" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q2_10" value="2">
+                        </label>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Hikaye 3 -->
+        <div class="story">
+            <h2>HİKAYE 3</h2>
+            <p>"Turgut, arkadaşları tarafından sevilen yardımsever, sevimli ve çalışkan bir çocuktur. Sınıf arkadaşları olan Taci, Turgut'un yakın arkadaşları ile samimi olmuş ama Turgut ile iyi anlaşamamıştır. Bir gün arkadaşları Turgut'a gelip Taci'nin kendisi hakkında dedikodu yaptığını söylemiştir. Bunun üzerine Turgut, Taci ile konuşmaya gittiğinde Taci Turgut'a küfür etmiştir."</p>
+            <p><strong>Açıklama:</strong> Üçüncü ankette bu hikayede geçen olaya karşı, Turgut'un Taci'ye karşı sergileyebileceği bazı davranışlar verilmiştir. Sizden, Turgut'un ankette verilen davranışları göstermesini ne derece haklı bulduğunuzu belirtmeniz beklenmektedir.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="question">3. ANKET</th>
+                    <th class="options">Haklı Bulmuyorum</th>
+                    <th class="options">Kararsızım</th>
+                    <th class="options">Haklı Buluyorum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="question">1. Taci hakkında aslı olmayan hikayeler uydurmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_1" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_1" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_1" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">2. Taci'ye kötü isimler takmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_2" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_2" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_2" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">3. Taci'ye gidip bağırmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_3" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_3" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_3" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">4. Taci'yi tehdit etmesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_4" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_4" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_4" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">5. Taci'ye aşağılayıcı şeyler söylemesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_5" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_5" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_5" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">6. Taci'ye küfür etmesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_6" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_6" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_6" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">7. Taci'yi bir fırsatını bulup itip kakmasını</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_7" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_7" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_7" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">8. Taci'nin saçını/kulağını çekmesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_8" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_8" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_8" value="2">
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="question">9. Taci'yi yakalayıp dövmesini</td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_9" value="0">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_9" value="1">
+                        </label>
+                    </td>
+                    <td class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q3_9" value="2">
+                        </label>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button id="submitBtn">Anketi Tamamla ve Sonucu Gör</button>
+        
+        <!-- Sonuç Bölümü -->
+        <div id="resultContainer" class="result-container">
+            <h2>Anket Sonucunuz</h2>
+            <div class="result-score" id="resultScore"></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="result-category" id="resultCategory"></div>
+            <div class="result-description" id="resultDescription"></div>
+            
+            <div class="recommendations">
+                <h3>Öneriler</h3>
+                <div id="recommendationsList"></div>
+            </div>
+            
+            <div class="resource-links">
+                <h4>Yararlı Kaynaklar</h4>
+                <p>Aşağıdaki kaynaklardan şiddetle başa çıkma ve çocuk yetiştirme konularında daha fazla bilgi edinebilirsiniz:</p>
+                <ul>
+                    <li><a href="https://www.memorial.com.tr/saglik-rehberi/giderek-artan-siddet-olaylarina-karsi-onemli-oneriler" target="_blank">Memorial Sağlık Rehberi - Şiddet Olaylarına Karşı Öneriler</a></li>
+                    <li><a href="https://www.psikolog.org.tr/pozitif-ebeveynlik" target="_blank">Pozitif Ebeveynlik Rehberi</a></li>
+                    <li><a href="https://www.aile.gov.tr/sss/cocuk-ve-genclik/cocuk-istismari-ve-ihmali" target="_blank">Aile ve Sosyal Hizmetler Bakanlığı - Çocuk İstismarı ve İhmali</a></li>
+                    <li><a href="https://www.unicef.org/turkey/çocuk-hakları" target="_blank">UNICEF Türkiye - Çocuk Hakları</a></li>
+                </ul>
+            </div>
+            
+            <div class="button-group">
+                <button id="pdfBtn">Sonucu PDF Olarak İndir</button>
+                <button id="resetBtn">Anketi Yeniden Doldur</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>ÖZEL EĞİTİM VE REHBERLİK HİZMETLERİ GENEL MÜDÜRLÜĞÜ</p>
+        </div>
+    </div>
+
+    <script>
+        // Global değişkenler
+        let currentResult = {};
+        
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            // Form verilerini toplama
+            const name = document.getElementById('name').value;
+            
+            if (!name) {
+                alert('Lütfen adınızı ve soyadınızı giriniz!');
+                return;
+            }
+
+            // Tüm radyo düğmelerini kontrol et
+            const radioButtons = document.querySelectorAll('input[type="radio"]:checked');
+            
+            if (radioButtons.length === 0) {
+                alert('Lütfen en az bir soruya cevap verin!');
+                return;
+            }
+
+            // Toplam soru sayısı
+            const totalQuestions = 26; // 7 + 10 + 9
+            
+            if (radioButtons.length < totalQuestions) {
+                if (!confirm(`${radioButtons.length} soruya cevap verdiniz. ${totalQuestions - radioButtons.length} soru boş kaldı. Yine de sonucu görmek istiyor musunuz?`)) {
+                    return;
+                }
+            }
+
+            // Puan hesaplama
+            let totalScore = 0;
+            radioButtons.forEach(radio => {
+                totalScore += parseInt(radio.value);
+            });
+
+            // Maksimum puan
+            const maxScore = totalQuestions * 2;
+            
+            // Yüzdelik skor
+            const percentage = (totalScore / maxScore) * 100;
+            
+            // Sonuç kategorisi belirleme
+            let category, description, color;
+            
+            if (percentage <= 20) {
+                category = "Düşük Şiddet Meşruiyeti";
+                description = "Tebrikler! Şiddet içeren davranışları genellikle haklı bulmuyorsunuz. Bu, çocuğunuzla sağlıklı bir iletişim kurduğunuzu ve şiddet içermeyen disiplin yöntemlerini tercih ettiğinizi gösteriyor. Bu yaklaşımınız, çocuğunuzun sağlıklı bir benlik saygısı geliştirmesine ve sorun çözme becerilerini geliştirmesine katkıda bulunur.";
+                color = "#2ecc71";
+            } else if (percentage <= 50) {
+                category = "Orta Düzey Şiddet Meşruiyeti";
+                description = "Bazı durumlarda şiddet içeren davranışları haklı bulabiliyorsunuz. Bu, stresli durumlarda şiddete başvurma olasılığınızın olabileceğini gösteriyor. Alternatif disiplin yöntemleri konusunda kendinizi geliştirmeniz faydalı olabilir. Unutmayın ki şiddet, çocuklar üzerinde uzun vadeli olumsuz etkilere yol açabilir ve onların duygusal gelişimini etkileyebilir.";
+                color = "#f39c12";
+            } else {
+                category = "Yüksek Şiddet Meşruiyeti";
+                description = "Şiddet içeren davranışları sıklıkla haklı buluyorsunuz. Bu durum, çocuğunuzla ilişkinizde sorunlara yol açabilir ve çocuğunuzun gelişimini olumsuz etkileyebilir. Profesyonel destek almanız ve alternatif disiplin yöntemleri öğrenmeniz önerilir. Şiddetin çocuklar üzerindeki etkileri ciddi olabilir ve bu durum onların gelecekteki ilişkilerini etkileyebilir.";
+                color = "#e74c3c";
+            }
+            
+            // Sonuçları görüntüleme
+            document.getElementById('resultScore').textContent = `Puanınız: ${totalScore}/${maxScore} (${percentage.toFixed(1)}%)`;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+            document.getElementById('progressFill').style.backgroundColor = color;
+            document.getElementById('resultCategory').textContent = category;
+            document.getElementById('resultCategory').style.backgroundColor = color;
+            document.getElementById('resultCategory').style.color = "white";
+            document.getElementById('resultDescription').textContent = description;
+            
+            // Önerileri ekleme
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = '';
+            
+            let recommendations = [];
+            
+            if (percentage <= 20) {
+                recommendations = [
+                    "Mevcut yaklaşımınızı sürdürün, çocuğunuzla açık iletişim kurmaya devam edin",
+                    "Olumlu disiplin yöntemlerini araştırmaya ve uygulamaya devam edin",
+                    "Çocuğunuzun duygularını anlamaya ve onlara saygı göstermeye devam edin",
+                    "Diğer ebeveynlere örnek olun ve deneyimlerinizi paylaşın",
+                    "Çocuğunuzun gelişim dönemlerine uygun beklentiler oluşturun",
+                    "Stres yönetimi tekniklerini öğrenerek zor durumlarda sakin kalma becerinizi geliştirin"
+                ];
+            } else if (percentage <= 50) {
+                recommendations = [
+                    "Stres yönetimi tekniklerini öğrenin ve uygulayın (derin nefes alma, meditasyon)",
+                    "Çocuk disiplininde şiddet içermeyen alternatif yöntemler araştırın",
+                    "Çocuğunuzun davranışlarının altında yatan nedenleri anlamaya çalışın",
+                    "Ebeveynlik becerilerinizi geliştirmek için kitaplar okuyun veya kurslara katılın",
+                    "Zor durumlarda sakin kalmak için mola verme yöntemini kullanın",
+                    "Çocuğunuzla konuşurken 'ben' dilini kullanmaya özen gösterin",
+                    "Olumlu davranışları ödüllendirin, olumsuz davranışları görmezden gelmeyin ama uygun şekilde ele alın",
+                    "Çocuğunuzun yaşına uygun sorumluluklar vererek özgüven geliştirmesine yardımcı olun"
+                ];
+            } else {
+                recommendations = [
+                    "Bir aile danışmanı veya psikologdan profesyonel destek alın",
+                    "Çocuk gelişimi ve pozitif disiplin yöntemleri hakkında eğitimlere katılın",
+                    "Öfke yönetimi tekniklerini öğrenin ve uygulayın",
+                    "Çocuğunuzla sağlıklı iletişim kurma yollarını öğrenin",
+                    "Şiddetin çocuk gelişimi üzerindeki olumsuz etkileri hakkında bilgi edinin",
+                    "Yerel aile destek gruplarına katılın",
+                    "Stresle başa çıkma yöntemleri geliştirin (egzersiz, hobi edinme)",
+                    "Çocuğunuzun duygularını ifade etmesine izin verin ve onları dinleyin",
+                    "Kendinize zaman ayırın ve kişisel bakımınıza özen gösterin",
+                    "Çocuğunuzun olumlu davranışlarını fark edin ve takdir edin"
+                ];
+            }
+            
+            recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.textContent = rec;
+                recommendationsList.appendChild(li);
+            });
+            
+            // Sonuçları global değişkende sakla
+            currentResult = {
+                name: name,
+                score: totalScore,
+                maxScore: maxScore,
+                percentage: percentage,
+                category: category,
+                description: description,
+                color: color,
+                recommendations: recommendations
+            };
+            
+            // Sonuç bölümünü göster
+            document.getElementById('resultContainer').style.display = 'block';
+            
+            // Sayfayı sonuç bölümüne kaydır
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // PDF indirme butonu
+        document.getElementById('pdfBtn').addEventListener('click', function() {
+            if (!currentResult.name) {
+                alert('Önce anketi tamamlayıp sonucu görüntüleyin!');
+                return;
+            }
+            
+            generatePDF();
+        });
+
+        // Anketi sıfırlama butonu
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.getElementById('name').value = '';
+            document.getElementById('resultContainer').style.display = 'none';
+            currentResult = {};
+            
+            // Sayfayı başa kaydır
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // PDF oluşturma fonksiyonu
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Başlık
+            doc.setFontSize(20);
+            doc.setTextColor(44, 62, 80);
+            doc.text('ŞİDDET MEŞRUİYETİ ANKETİ SONUCU', 105, 20, { align: 'center' });
+            
+            // Tarih
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('tr-TR');
+            doc.setFontSize(12);
+            doc.setTextColor(100, 100, 100);
+            doc.text(`Tarih: ${dateStr}`, 105, 30, { align: 'center' });
+            
+            // Katılımcı bilgisi
+            doc.setFontSize(14);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`Katılımcı: ${currentResult.name}`, 20, 50);
+            
+            // Sonuç bilgisi
+            doc.text(`Puan: ${currentResult.score}/${currentResult.maxScore} (${currentResult.percentage.toFixed(1)}%)`, 20, 65);
+            doc.text(`Kategori: ${currentResult.category}`, 20, 75);
+            
+            // Açıklama
+            doc.setFontSize(12);
+            const descriptionLines = doc.splitTextToSize(currentResult.description, 170);
+            doc.text(descriptionLines, 20, 90);
+            
+            // Öneriler başlığı
+            doc.setFontSize(14);
+            doc.text('Öneriler:', 20, 120);
+            
+            // Öneriler listesi
+            doc.setFontSize(11);
+            let yPosition = 130;
+            currentResult.recommendations.forEach(rec => {
+                if (yPosition > 270) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+                doc.text(`• ${rec}`, 25, yPosition);
+                yPosition += 7;
+            });
+            
+            // Kaynaklar
+            if (yPosition > 250) {
+                doc.addPage();
+                yPosition = 20;
+            } else {
+                yPosition += 10;
+            }
+            
+            doc.setFontSize(14);
+            doc.text('Yararlı Kaynaklar:', 20, yPosition);
+            yPosition += 10;
+            
+            doc.setFontSize(11);
+            const resources = [
+                "Memorial Sağlık Rehberi - Şiddet Olaylarına Karşı Öneriler",
+                "Pozitif Ebeveynlik Rehberi",
+                "Aile ve Sosyal Hizmetler Bakanlığı - Çocuk İstismarı ve İhmali",
+                "UNICEF Türkiye - Çocuk Hakları"
+            ];
+            
+            resources.forEach(resource => {
+                if (yPosition > 270) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+                doc.text(`• ${resource}`, 25, yPosition);
+                yPosition += 7;
+            });
+            
+            // Alt bilgi
+            const pageCount = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(10);
+                doc.setTextColor(150, 150, 150);
+                doc.text('ÖZEL EĞİTİM VE REHBERLİK HİZMETLERİ GENEL MÜDÜRLÜĞÜ', 105, 285, { align: 'center' });
+                doc.text(`Sayfa ${i} / ${pageCount}`, 105, 290, { align: 'center' });
+            }
+            
+            // PDF'i indir
+            doc.save(`siddet_mesruiyet_anketi_${currentResult.name.replace(/\s+/g, '_')}.pdf`);
+        }
+    </script>
+</body>
+</html>
